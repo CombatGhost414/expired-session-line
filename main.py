@@ -10,10 +10,16 @@ LINE = (
 )
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+def write_entry(out_dir: Path) -> Path:
+    """Write LINE into out_dir/entry.txt and return the file it wrote."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    target = out_dir / "entry.txt"
+    target.write_text(LINE, encoding="utf-8")
+    return target
+
+
+def main() -> None:
+    write_entry(Path(os.environ.get("OUTPUT_DIR", "/output")))
 
 
 if __name__ == "__main__":
